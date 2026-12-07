@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PALia · Rejoindre</title>
+  <meta name="description" content="Une invitation à lire ensemble sur PALia : cercle de lecture ou défi partagé.">
+  <meta name="robots" content="noindex">
+  <meta name="apple-itunes-app" content="app-id=6840745164">
+  <link rel="icon" href="icone.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .code { font-size: 2rem; letter-spacing: .3em; font-weight: 600; text-align: center; margin: 12px 0 4px; font-variant-numeric: tabular-nums; }
+    .bouton { display: block; text-align: center; padding: 14px; border-radius: 14px; margin-top: 12px; font-weight: 600; text-decoration: none; }
+    .plein { background: var(--accent); color: #fff; }
+    .contour { border: 1.5px solid var(--accent); color: var(--accent); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icone.png" alt="PALia">
+    <div>
+      <h1>PALia</h1>
+      <p>Ta pile à lire, enfin lue.</p>
+    </div>
+  </header>
+
+  <div class="carte" id="invitation" hidden>
+    <p><strong>On t’invite à lire ensemble sur PALia</strong>, dans un cercle de lecture ou un défi partagé.</p>
+    <p class="code" id="code"></p>
+    <a class="bouton plein" id="ouvrir" href="#">Ouvrir dans PALia</a>
+    <a class="bouton contour" href="https://apps.apple.com/app/id6840745164">Télécharger PALia sur l’App Store</a>
+    <p>Pas encore l’app ? Installe-la, crée ton compte, puis va dans <strong>Défis › J’ai un code</strong> et saisis le code ci-dessus.</p>
+  </div>
+
+  <div class="carte" id="sans-code" hidden>
+    <p><strong>Ce lien d’invitation est incomplet.</strong> Demande à la personne qui t’invite de te renvoyer le lien, ou le code à 8 caractères : dans PALia, il se saisit dans <strong>Défis › J’ai un code</strong>.</p>
+    <a class="bouton contour" href="https://apps.apple.com/app/id6840745164">Télécharger PALia sur l’App Store</a>
+  </div>
+
+  <footer>
+    <nav><a href="index.html">Assistance</a> · <a href="confidentialite.html">Confidentialité</a></nav>
+  </footer>
+</main>
+<script>
+  // Le code est dans le fragment (#…) : il n'est jamais envoyé au serveur qui héberge cette page.
+  const code = decodeURIComponent(location.hash.slice(1)).replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+  if (code.length === 8) {
+    document.getElementById('code').textContent = code.slice(0, 4) + ' ' + code.slice(4);
+    document.getElementById('ouvrir').href = 'io.palia.app://rejoindre#' + code;
+    document.getElementById('invitation').hidden = false;
+  } else {
+    document.getElementById('sans-code').hidden = false;
+  }
+</script>
+</body>
+</html>
