@@ -1,10 +1,13 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "io.palia.app",
       "sha256_cert_fingerprints": [
+        "F9:5C:AC:28:11:55:B2:68:F3:B9:90:0F:1D:1A:1B:E6:31:4E:4E:39:56:ED:1C:02:93:A9:17:01:EF:9C:E4:92",
         "87:CC:74:60:DD:A0:97:DD:CD:13:F3:8E:9A:B2:09:B8:76:AF:6A:81:4A:CA:29:9E:E4:AA:BA:5D:A8:24:CC:45"
       ]
     }
