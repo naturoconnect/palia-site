@@ -38,13 +38,15 @@
     <p><strong>On t’invite à lire ensemble sur PALia</strong>, dans un cercle de lecture ou un défi partagé.</p>
     <p class="code" id="code"></p>
     <a class="bouton plein" id="ouvrir" href="#">Ouvrir dans PALia</a>
-    <a class="bouton contour" href="https://apps.apple.com/app/id6840745164">Télécharger PALia sur l’App Store</a>
+    <a class="bouton contour store-apple" href="https://apps.apple.com/app/id6840745164">Télécharger PALia sur l’App Store</a>
+    <a class="bouton contour store-google" href="https://play.google.com/store/apps/details?id=io.palia.app" hidden>Télécharger PALia sur Google Play</a>
     <p>Pas encore l’app ? Installe-la, crée ton compte, puis va dans <strong>Défis › J’ai un code</strong> et saisis le code ci-dessus.</p>
   </div>
 
   <div class="carte" id="sans-code" hidden>
     <p><strong>Ce lien d’invitation est incomplet.</strong> Demande à la personne qui t’invite de te renvoyer le lien, ou le code à 8 caractères : dans PALia, il se saisit dans <strong>Défis › J’ai un code</strong>.</p>
-    <a class="bouton contour" href="https://apps.apple.com/app/id6840745164">Télécharger PALia sur l’App Store</a>
+    <a class="bouton contour store-apple" href="https://apps.apple.com/app/id6840745164">Télécharger PALia sur l’App Store</a>
+    <a class="bouton contour store-google" href="https://play.google.com/store/apps/details?id=io.palia.app" hidden>Télécharger PALia sur Google Play</a>
   </div>
 
   <footer>
@@ -52,6 +54,11 @@
   </footer>
 </main>
 <script>
+  // Sur Android, le bouton mène à Google Play plutôt qu'à l'App Store.
+  if (/Android/i.test(navigator.userAgent)) {
+    document.querySelectorAll('.store-apple').forEach((a) => { a.hidden = true; });
+    document.querySelectorAll('.store-google').forEach((a) => { a.hidden = false; });
+  }
   // Le code est dans le fragment (#…) : il n'est jamais envoyé au serveur qui héberge cette page.
   const code = decodeURIComponent(location.hash.slice(1)).replace(/[^A-Za-z0-9]/g, '').toUpperCase();
   if (code.length === 8) {
